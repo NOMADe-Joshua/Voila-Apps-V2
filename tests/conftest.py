@@ -22,6 +22,11 @@ Three things every app's tests rely on:
 
 No test may reach the network: the autouse ``_no_network`` fixture makes every
 ``requests`` call fail loudly, except in tests marked ``live``.
+
+No test may open a browser: outside Jupyter, plotly's default renderer is "browser", so every
+``fig.show()`` an app makes (DesignOfExperiments, the resizable plot utilities, ...) would open
+a tab. ``Figure.show`` does nothing in tests and ``webbrowser`` cannot open anything; the
+terminal summary says how many attempts were stopped.
 """
 
 import importlib
@@ -43,6 +48,30 @@ if str(_SHARED_DIR) not in sys.path:
     sys.path.insert(0, str(_SHARED_DIR))
 
 os.environ.setdefault("MPLBACKEND", "Agg")
+
+# Set before any app module is imported, so module-level code and collection are covered too.
+_BROWSER_ATTEMPTS: list[str] = []
+
+
+def _no_browser(what):
+    def blocked(*_args, **_kwargs):
+        _BROWSER_ATTEMPTS.append(what)
+        return False if what.startswith("webbrowser") else None
+
+    return blocked
+
+
+import webbrowser  # noqa: E402
+
+for _name in ("open", "open_new", "open_new_tab"):
+    setattr(webbrowser, _name, _no_browser(f"webbrowser.{_name}"))
+
+import plotly.io as _pio  # noqa: E402
+from plotly.basedatatypes import BaseFigure  # noqa: E402
+
+BaseFigure.show = _no_browser("Figure.show")
+# A direct pio.show() with the "browser" renderer would wait for a browser that never comes.
+_pio.renderers.default = "json"
 
 _LOADED: dict[tuple[str, tuple[str, ...]], dict] = {}
 
@@ -99,6 +128,14 @@ def app_loader():
         return app_loader("JV-Analysis", ["app", "data_manager", "plot_manager"])
     """
     return load_app_modules
+
+
+def pytest_terminal_summary(terminalreporter):
+    if _BROWSER_ATTEMPTS:
+        counts = ", ".join(
+            f"{what} x{_BROWSER_ATTEMPTS.count(what)}" for what in dict.fromkeys(_BROWSER_ATTEMPTS)
+        )
+        terminalreporter.write_line(f"browser windows suppressed: {counts}")
 
 
 @pytest.fixture(autouse=True)

@@ -26,6 +26,7 @@ two repos (see `CONTRIBUTING.md`).
 | Global Analyzer | `Global_analyzer` | Results against process parameters across batches, correlations, Random Forest, next-experiment suggestions |
 | MPPT Analysis | `MPPT_Analysis` | MPPT curves, per-pixel fits, T80/T95 and lifetime energy yield, write-back to NOMAD |
 | EQE Analysis | `EQE_Analysis` | EQE spectra and integrated Jsc against AM1.5G |
+| AI Assistant | `AI_Assistant` | Experimental: chat with a KIT-hosted AI (KIT KI-Toolbox) about selected batches |
 | AbsPL Analysis | `AbsPL_Analysis` | Absolute PL spectra, peak fits, QFLS and PLQY |
 | UV-Vis Analyzer | `UVVis_Analyzer` | UV-Vis spectra from NOMAD |
 | XRD Peak Fitting | `XRD_PF` | XRD pattern peak detection and fitting |

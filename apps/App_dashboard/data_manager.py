@@ -72,6 +72,15 @@ CATEGORIES: dict[str, list[AppEntry]] = {
             "Jsc and the bandgap.",
             "fa-chart-area",
         ),
+        AppEntry(
+            "AI_Assistant",
+            "ai_assistant.ipynb",
+            "AI Assistant",
+            "Ask an AI about the batches you select and get answers and charts. Runs on "
+            "KIT-hosted models: the data stays at KIT.",
+            "fa-robot",
+            experimental=True,
+        ),
     ],
     "Optical & Structural Analysis": [
         AppEntry(

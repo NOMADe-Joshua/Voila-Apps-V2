@@ -1,39 +1,40 @@
-# Graph Report - Voila-Apps-V2  (2026-11-19)
+# Graph Report - Voila-Apps-V2  (2026-12-03)
 
 ## Corpus Check
-- 234 files · ~326,245 words
+- 245 files · ~339,079 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 26 file(s) not represented in the graph (top: .ipynb 20, .tif 3, (none) 2)
+- Unclassified: 27 file(s) not represented in the graph (top: .ipynb 21, .tif 3, (none) 2)
 
 ## Summary
-- 6125 nodes · 10212 edges · 478 communities (176 shown, 302 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 622 edges (avg confidence: 0.87)
+- 6372 nodes · 10646 edges · 472 communities (185 shown, 287 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 642 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6b351e84`
+- Built from commit: `56f60836`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
+- AI_Assistant/data_manager.py
 - io
 - tuner.py
 - nomad_prefill.py
 - AbsPLGUIComponents
 - ValidationUtils
-- DesignOfExperiments/app.py
+- DoEApplication
 - sampling_algorithms.py
 - clear_output
 - SamplingEngine
 - EnhancedJVCurveAnalysisUI
 - DataManager
-- Variable
+- PlotManager
 - DataManager
-- SEM_crystal_counter/gui_components.py
+- create_batch_selection
 - DataManager
 - GUIComponents
 - AppState
-- App_dashboard/data_manager.py
+- setup_app
 - AbsPLPlotManager
 - Samples_Dashboard/data_manager.py
 - get_ids_in_batch
@@ -89,12 +90,12 @@
 - ReprocessUploadsApp
 - experimental_analysis.py
 - ReviewPanel
-- ._apply_batch_filter
+- ._render_batch
 - cross_section.py
 - Deploying the app suite to a NOMAD Oasis
 - tests/conftest.py
-- ipywidgets
-- DataFrame
+- pandas
+- Variable
 - AuthenticationUI
 - ._create_condition_selector
 - SaveUI
@@ -111,7 +112,7 @@
 - JV-Analysis/manual.md
 - SemDataManager
 - UVVisBatchSelector
-- Plotter
+- AssistantApp
 - test_samples_dashboard.py
 - SimpleAuthManager
 - FontSizeUI
@@ -126,17 +127,17 @@
 - fitting_engine.py
 - process_handling.py
 - GUIComponents
-- pandas
 - PlotManager
-- numpy
+- save_review
 - .update_variable_reorder
 - test_api_calls.py
+- PlotManager
 - AbsPL: Sweep vs. Single PL – Unterscheidung
 - WidgetFactory
 - ResizablePlotManager
 - test_batch_selection.py
 - test_eqe_analysis.py
-- _gp_kernel_classes
+- ._build_from_raw
 - test_shared_upload_and_tables.py
 - EntryLookupError
 - _column
@@ -145,23 +146,22 @@
 - WidgetFactory
 - evaluate.py
 - GroupManagementApp
-- ._update_wavelength_range_on_spectrum
+- AI_Assistant/plot_manager.py
 - .get_variables_from_widgets
 - test_get_all_measurements_except_jv_fans_out_and_excludes_jv
-- _esc
+- App_dashboard/data_manager.py
 - AnalysisDataHandlersMixin
 - test_jv_analysis.py
-- datetime
-- Voila-Apps-V2: peroTF NOMAD Analysis Apps monorepo
+- load_generic_data
+- Global_analyzer/data_manager.py
 - ._make_move_down_handler
 - JV-Analysis/plot_manager.py
 - GUIManager
 - app_module
 - test_abspl_analysis.py
-- _continuous_from_unit
-- test_designofexperiments.py
-- Entry_Auditor/gui_components.py
-- ErrorHandler
+- Process_JV_Overview/utils.py
+- FieldAuditPanel
+- SEMApp
 - .create_fitting_tab
 - XRD_PF/utils.py
 - _PagedServer
@@ -171,6 +171,7 @@
 - test_consistency.py
 - _source
 - AuthenticationUI
+- DataManager
 - test_auth_credentials.py
 - test_mppt_analysis.py
 - test_excel_creator.py
@@ -185,12 +186,13 @@
 - header_labels
 - ._create_filtered_curves_data
 - Per-app checklist
-- DoEApplication
+- run_batch.py
+- AI_Assistant: what must not be weakened
 - Design of Experiments: user manual
 - Final report format
 - pytest
 - DataManager
-- Global_analyzer/data_manager.py
+- DataFrame
 - pull_request_template.md
 - parametrize
 - _click
@@ -199,7 +201,7 @@
 - MPPT_Analysis/conftest.py
 - test_the_catalog_lists_the_columns_the_sheet_writes
 - _discrete
-- DesignOfExperiments/gui_components.py
+- openpyxl
 - fixture
 - test_refresh_closes_the_tables_and_figures_it_replaces
 - _replace_contents
@@ -213,17 +215,15 @@
 - api_calls.py
 - Step by step
 - _gui_with_row
-- read_manual
 - manual_panel
-- suggest_next_experiments
+- numpy
 - EntryAuditSession
-- MPPT_Analysis/gui_components.py
+- llm_backends.py
 - fixture
 - test_a_failed_sample_query_is_shown_and_nothing_is_prefilled
-- sort_by_date_desc
+- ErrorHandler
 - test_get_all_batches_wth_data_asks_only_for_ids_in_upload_chunks
 - ColorSchemeSelector
-- DataManager
 - test_warnings_from_a_run_are_shown_with_the_design_and_not_silenced_globally
 - _generated_sheet
 - test_get_all_batches_wth_data_raises_on_http_error
@@ -241,21 +241,22 @@
 - grain_core.py
 - Group_Management/conftest.py
 - SamplesDashboardApp
-- north.py
-- pce_after_1000h
+- .__init__
+- crossing_time
 - EQE Analysis: user manual
-- run_random_forest
+- .load_all_data_for_summary
 - test_a_shown_default_is_also_generated
 - test_sample_name_of_files_named_for_nomad
 - SampleDataExplorer
 - ProcessStepManager
+- _inspect
 - csv_safe
-- .load_all_data_for_summary
-- .log_error
+- experiment_excel_builder.py
+- start_download
 - _mpp_entry
 - _decay
 - test_upload_backups.py
-- ParameterManager
+- _FakeOpenAI
 - nomad
 - Entry Auditor: user manual
 - FakeNomad
@@ -264,31 +265,33 @@
 - _plot_dm
 - test_north.py
 - Global_analyzer: traps of this app
-- run_batch.py
-- ._update_process_display
-- EQE_Analysis/diagnostic_helper.py
+- Plotter
+- AI Assistant: user manual
+- add_diagnostic_button_to_app
 - test_downloads.py
 - Group Management: User Manual
 - _prefixed
 - _rf_dataset
-- ml_analysis.py
-- MPPT Analysis: user manual
+- ParameterManager
+- MPPT_Analysis fitting: how it works
 - _remaining_fields
-- PlotManager
+- AI_Assistant/conftest.py
 - Entry_Auditor/conftest.py
 - _wrapped_archive
 - _categorical_dataset
 - _noisy_bo_dataset
-- ._build_full_fit_results_df
+- _html_float_format
 - ToggleBatchProcess
 - SaveUI
+- north.py
 - _plot_manager
 - ._build_theresa_jv_plot
 - jv_app_colors
-- .create_box_plot
+- .load_templates
 - ._create_write_to_nomad_section
 - _FakeResponse
-- _pip_install
+- filter_plot_data
+- test_every_substance_is_followed_by_its_inventory_id_column
 - test_locked_fields_are_never_offered_and_never_written
 - _sample_with_jv_plots
 - _constraint_dataset
@@ -297,14 +300,14 @@
 - test_launch_shows_a_start_failure_escaped
 - test_launch_without_a_nomad_login_explains_instead_of_failing
 - .create_sample_selector
+- .get_parameter_options
 - TestCleanedLayer
 - _batch_dataset
 - _pixel_metadata_df
-- ._load_jv
-- override_name
+- ._fetch_batch
 - _flat
-- usage_log_dir
-- Reprocess_Uploads/conftest.py
+- Voila-Apps-V2: peroTF NOMAD Analysis Apps monorepo
+- .save_review
 - TestCrossingTimePolicy
 - test_load_generic_data_keeps_a_field_that_only_some_entries_have
 - _bind_app_modules
@@ -325,13 +328,12 @@
 - test_suggest_next_experiments_finds_optimum_of_branin_with_integer_offset
 - test_nomad_load_downloads_detector_files
 - TestPerCurveSelection
-- ._create_process_row
+- _FakeBackend
 - test_the_review_lists_an_image_analysed_after_its_pixel_size_was_entered
-- ndarray
 - TestMPPTRow
 - DesignOfExperiments/data_manager.py
-- save_overrides
-- html
+- _ChatRenderer
+- ipywidgets
 - test_waiting_gives_up_after_the_timeout
 - MPPT_Analysis/utils.py
 - Data_Tools/conftest.py
@@ -340,34 +342,33 @@
 - TestAppStateCurveSelection
 - TestPceAfter1000h
 - TestPlotHistograms
-- .load_templates
+- plotting_string_action
+- MPPTRow
 - TestNaNSeeds
+- plotting_string_action
+- XRD_PF/conftest.py
 - CI Per-Suite Test Matrix Job
 - test_modify_file_field_has_no_leaf_name_aliases_any_more
 - test_the_batch_list_offers_the_sem_only_filter
 - test_noise_patterns_match_nested_figures_but_not_similar_names
 - Samples Dashboard: User Manual
 - ._on_auth_success
+- JV-Analysis/conftest.py
 - test_a_white_zeiss_banner_behind_an_almost_black_line_is_cut_off
-- Annotating grains in ImageJ / Fiji
-- plotting_string_action
-- overrides_csv
-- plotting_string_action
-- .save_review
-- .update_heatmap_colorbar
-- .results_workbook
+- Process_JV_Overview/conftest.py
+- _bare
+- _bind_app_modules
+- usage_log_dir
+- parametrize
 - _thermo_tiff
 - Excel_creator/conftest.py
-- Process_JV_Overview/conftest.py
+- test_load_from_nomad_asks_for_every_tool_class
 - UVVis_Analyzer/conftest.py
-- test_an_entry_without_rows_does_not_shift_the_entry_ids_of_the_others
-- suggest_pareto_experiments
-- MPPTRow
-- _sibling_apps
-- DesignOfExperiments/conftest.py
+- test_a_failed_question_never_shows_the_key
+- test_generate_button_has_exactly_one_handler
+- _has_value
 - EQE_Analysis/conftest.py
 - Samples_Dashboard/conftest.py
-- test_a_hanging_pip_install_counts_as_failed
 - test_the_scale_bar_has_end_ticks
 
 ## God Nodes (most connected - your core abstractions)
@@ -389,19 +390,23 @@
   CLAUDE.md → shared/perotf_utils/error_handler.py
 - `Logging` --references--> `ErrorHandler`  [INFERRED]
   UNIFICATION_PROMPT.md → shared/perotf_utils/error_handler.py
-- `NOMAD process data: what the archive actually holds` --references--> `merge_step_data()`  [INFERRED]
-  CLAUDE.md → shared/perotf_utils/process_handling.py
-- `Known gaps (tracked, not silently fixed)` --references--> `visible()`  [INFERRED]
-  CLAUDE.md → apps/App_dashboard/data_manager.py
+- `Known environment gotcha: `display()` inside a widget callback needs an `Output()` under Voila` --references--> `setup_app()`  [EXTRACTED]
+  CLAUDE.md → apps/App_dashboard/app.py
+- `Training data from the app (for developers)` --references--> `usage_log_dir()`  [INFERRED]
+  apps/SEM_crystal_counter/ANNOTATION_GUIDE.md → shared/perotf_utils/access_token.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (478 total, 302 thin omitted)
+## Communities (472 total, 287 thin omitted)
+
+### Community 0 - "AI_Assistant/data_manager.py"
+Cohesion: 0.11
+Nodes (15): eqe_rows(), EQERow, _flatten(), _hours(), jv_rows(), JVRow, _measurement_name(), mppt_rows() (+7 more)
 
 ### Community 1 - "io"
 Cohesion: 0.04
-Nodes (30): extract_x_y(), get_oldest_file_date(), process_files(), process_zip_file(), rename_files(), create_download_zip(), format_eqe_output(), generate_filename() (+22 more)
+Nodes (32): extract_x_y(), get_oldest_file_date(), process_files(), process_zip_file(), rename_files(), create_download_zip(), format_eqe_output(), generate_filename() (+24 more)
 
 ### Community 4 - "tuner.py"
 Cohesion: 0.09
@@ -415,37 +420,41 @@ Nodes (11): connect(), fetch_samples_in_upload(), fetch_uploads(), filled_column
 Cohesion: 0.06
 Nodes (7): AbsPLGUIComponents, _parse_curve_bound(), remove_row(), _render_fit_curve_ranges(), _set_curve_range(), _remove(), ColorSchemeSelector
 
+### Community 8 - "DoEApplication"
+Cohesion: 0.07
+Nodes (3): DoEApplication, _sec(), _subsec()
+
 ### Community 9 - "sampling_algorithms.py"
-Cohesion: 0.09
-Nodes (10): AugmentDesign, DefinitiveScreeningDesign, HaltonSampling, LatinHypercubeSampling, MaximinDistanceSampling, OrthogonalArraySampling, RandomSampling, SamplingAlgorithm (+2 more)
+Cohesion: 0.08
+Nodes (11): AugmentDesign, DefinitiveScreeningDesign, HaltonSampling, LatinHypercubeSampling, MaximinDistanceSampling, orthogonal_array(), OrthogonalArraySampling, RandomSampling (+3 more)
 
 ### Community 10 - "clear_output"
-Cohesion: 0.07
+Cohesion: 0.06
 Nodes (7): _on_confirm(), ResizablePlotManager, AnalysisHandlersMixin, _format_cell(), _missing_note(), _rows_note(), clear_output()
 
 ### Community 13 - "DataManager"
 Cohesion: 0.05
 Nodes (4): DataManager, _norm_cycle(), _norm_text(), should_include_curve()
 
-### Community 16 - "SEM_crystal_counter/gui_components.py"
+### Community 16 - "create_batch_selection"
 Cohesion: 0.14
-Nodes (11): BatchFilterPanel, _cross_info_html(), _info_html(), create_batch_selection(), on_search_enter(), show_search_matches(), _error_text(), _filter_row() (+3 more)
+Nodes (9): BatchFilterPanel, create_batch_selection(), on_search_enter(), show_search_matches(), _error_text(), _filter_row(), on_click(), show_found() (+1 more)
 
 ### Community 17 - "DataManager"
 Cohesion: 0.05
-Nodes (4): DataManager, _norm_cycle(), _norm_text(), should_include_curve()
+Nodes (6): DataManager, _norm_cycle(), _norm_text(), should_include_curve(), extract_px_and_cycle_info(), extract_status_from_metadata()
 
-### Community 20 - "App_dashboard/data_manager.py"
-Cohesion: 0.06
-Nodes (27): setup_app(), open_app(), open_whats_new(), render_app_card(), AppEntry, build_voila_url(), _entry_keys(), is_admin() (+19 more)
+### Community 20 - "setup_app"
+Cohesion: 0.12
+Nodes (11): setup_app(), open_app(), open_whats_new(), render_app_card(), create_app_card_overlay(), create_app_launch_card(), create_category_section(), create_footer() (+3 more)
 
 ### Community 22 - "Samples_Dashboard/data_manager.py"
-Cohesion: 0.19
-Nodes (7): _author(), filter_uploads(), load_samples(), _query(), SampleLoad, samples_frame(), set_override()
+Cohesion: 0.08
+Nodes (18): _author(), changed_uploads(), effective_authors(), filter_uploads(), _fingerprint(), known_authors(), load_samples(), override_name() (+10 more)
 
 ### Community 23 - "get_ids_in_batch"
-Cohesion: 0.06
-Nodes (18): extract_px_and_cycle_info(), extract_status_from_metadata(), get_upload_name(), extract_px_and_cycle_info(), extract_status_from_metadata(), get_specific_data_of_sample(), _fetch_abspl(), _fetch_eqe() (+10 more)
+Cohesion: 0.08
+Nodes (19): extract_px_and_cycle_info(), extract_status_from_metadata(), get_specific_data_of_sample(), _fetch_abspl(), _fetch_eqe(), _fetch_jv(), _fetch_mppt(), _fetch_xrd() (+11 more)
 
 ### Community 24 - "DragDropUploadWidget"
 Cohesion: 0.08
@@ -456,32 +465,36 @@ Cohesion: 0.09
 Nodes (13): atmospheric_args(), build_boolean_config_fields(), build_field_paths(), build_field_value_multipliers(), build_indexed_config_keys(), build_numeric_config_fields(), field_args(), _field_paths() (+5 more)
 
 ### Community 29 - "bootstrap.py"
-Cohesion: 0.13
-Nodes (4): _apply_config_env(), _apply_proxy_env(), _load_local_config(), _silence_import_banners()
+Cohesion: 0.09
+Nodes (12): _add_sibling_apps(), _app_install_marker(), _apply_config_env(), _apply_proxy_env(), _build_isolation_args(), _install_app(), _install_shared(), _load_local_config() (+4 more)
 
 ### Community 30 - "test_app_dashboard.py"
 Cohesion: 0.08
 Nodes (12): _entry(), _registered(), test_a_card_added_to_administration_without_the_flag_stays_hidden(), test_a_category_with_only_hidden_cards_disappears(), test_build_voila_url_matches_expected_nomad_structure(), test_categories_cover_every_app_folder_without_repeating_a_notebook(), test_every_registered_notebook_exists_on_disk(), test_get_uploads_path_keeps_a_repo_subdirectory_inside_the_upload() (+4 more)
 
+### Community 32 - "UVVisAnalysisApp"
+Cohesion: 0.09
+Nodes (3): _apply_filters(), UVVisAnalysisApp, sort_by_date_desc()
+
 ### Community 37 - "fitting_tools.py"
-Cohesion: 0.10
-Nodes (30): The 6 models, biexponential_decay(), biexponential_defaults(), biexponential_params(), model_at(), calculate_ley(), crossing_time(), erfc_defaults() (+22 more)
+Cohesion: 0.08
+Nodes (16): biexponential_decay(), biexponential_defaults(), model_at(), erfc_defaults(), erfc_linear(), model_at(), exponential_decay(), model_at() (+8 more)
 
 ### Community 38 - "Reprocess_Uploads/data_manager.py"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (16): _check(), delete_file(), find_plans(), has_sources(), _headers(), parser_entry_ids(), process_entries(), ProcessEntry (+8 more)
 
 ### Community 39 - "SEM_crystal_counter/conftest.py"
-Cohesion: 0.11
-Nodes (7): segment(), cross_section(), cross_section_image(), make_tiff(), mods(), tiff_bytes(), voronoi_film()
+Cohesion: 0.09
+Nodes (10): segment(), cross_section(), cross_section_image(), make_tiff(), mods(), tiff_bytes(), voronoi_film(), film() (+2 more)
 
 ### Community 44 - "perotf-utils"
 Cohesion: 0.10
-Nodes (20): abspl-analysis, app-dashboard, data-tools, designofexperiments, entry-auditor, eqe-analysis, excel-creator, global-analyzer (+12 more)
+Nodes (21): abspl-analysis, ai-assistant, app-dashboard, data-tools, designofexperiments, entry-auditor, eqe-analysis, excel-creator (+13 more)
 
 ### Community 51 - "apply_correction"
 Cohesion: 0.05
-Nodes (25): Entry_Auditor: corrections write to NOMAD, apply_correction(), _correction_targets(), CorrectionResult, fetch_entry_files(), LockedFieldError, save_backup(), upload_corrected_file() (+17 more)
+Nodes (26): Entry_Auditor: corrections write to NOMAD, apply_correction(), _correction_targets(), CorrectionResult, download_file(), LockedFieldError, modify_file_field(), preview_correction() (+18 more)
 
 ### Community 54 - "EQE_Analysis/plot_manager.py"
 Cohesion: 0.18
@@ -502,6 +515,10 @@ Nodes (13): _code_cells(), _offending_lines(), _rel(), test_app_has_a_manual_sho
 ### Community 59 - "XRD_PF/data_manager.py"
 Cohesion: 0.15
 Nodes (3): get_axes_from_extent(), get_h5_path_from_ipython(), H5DataLoader
+
+### Community 61 - "AbsPLDataManager"
+Cohesion: 0.13
+Nodes (3): AbsPLDataManager, extract_cycle_info(), extract_description_notes()
 
 ### Community 65 - "_continuous"
 Cohesion: 0.08
@@ -531,9 +548,13 @@ Nodes (5): compute_process_drift(), detect_outliers(), find_pareto_front(), run_
 Cohesion: 0.14
 Nodes (4): _blank(), _download_note(), ReviewPanel, _ruler_html()
 
+### Community 78 - "._render_batch"
+Cohesion: 0.24
+Nodes (4): count_samples(), format_date(), format_error(), plural()
+
 ### Community 80 - "cross_section.py"
 Cohesion: 0.12
-Nodes (12): bottom_interface(), cross_section_ratio(), CrossSectionResult, film_mask(), film_top(), is_cross_section(), line_from_points(), local_std() (+4 more)
+Nodes (10): bottom_interface(), cross_section_ratio(), CrossSectionResult, film_mask(), film_top(), is_cross_section(), line_from_points(), local_std() (+2 more)
 
 ### Community 81 - "Deploying the app suite to a NOMAD Oasis"
 Cohesion: 0.06
@@ -543,13 +564,13 @@ Nodes (28): 1. Open an issue first, 2. Open a PR that references it, 3. Bump the
 Cohesion: 0.13
 Nodes (7): Known environment gotcha: `tests/conftest.py` is load-bearing, app_loader(), load_app_modules(), _no_network(), _sibling_apps(), Step 3 - Pre-shipping gate, Tests (monorepo layout)
 
-### Community 83 - "ipywidgets"
-Cohesion: 0.05
-Nodes (5): initialize_ui(), _login(), get_token(), get_token(), download_script()
+### Community 83 - "pandas"
+Cohesion: 0.04
+Nodes (12): initialize_ui(), _login(), initialize_ui(), _login(), find_outliers(), remove_outliers(), _app_version(), _cross_info_html() (+4 more)
 
-### Community 84 - "DataFrame"
-Cohesion: 0.11
-Nodes (5): add_note(), design_space(), _frame(), get_notes(), maximin_selection()
+### Community 84 - "Variable"
+Cohesion: 0.07
+Nodes (12): Variable, add_note(), _balance_levels(), _center_value(), conference_matrix(), _continuous_from_unit(), design_space(), _frame() (+4 more)
 
 ### Community 86 - "._create_condition_selector"
 Cohesion: 0.23
@@ -575,37 +596,45 @@ Nodes (16): compose_export(), draw_rows(), draw_scale_bar(), _empty(), _font(), 
 Cohesion: 0.15
 Nodes (17): JV Color Schemes (30+ Palettes), Advanced Combination Plots (Status/Direction/Cell by Variable), Contact, Data it needs, JV Data and Plot Export Options, JV Analysis: user manual, Known limits, JV Numerical Filters (PCE, FF, Voc, Jsc) (+9 more)
 
+### Community 103 - "AssistantApp"
+Cohesion: 0.11
+Nodes (8): answered_by(), AssistantApp, on_text(), _bubble(), create_assistant_ui(), model_label(), render_markdown(), transcript_html()
+
 ### Community 104 - "test_samples_dashboard.py"
 Cohesion: 0.07
 Nodes (7): app(), dm(), FakeQuery, nomad(), pm(), samples(), test_a_server_error_is_not_mistaken_for_missing_rights()
 
 ### Community 107 - "test_bootstrap.py"
-Cohesion: 0.14
-Nodes (3): bs(), _Namespace, no_proxy_env()
+Cohesion: 0.11
+Nodes (6): bs(), _Namespace, no_proxy_env(), test_a_hanging_pip_install_counts_as_failed(), test_pip_gets_network_limits_and_an_overall_timeout(), run()
+
+### Community 108 - "MinimalistExperimentBuilder"
+Cohesion: 0.10
+Nodes (3): _known_config_keys(), MinimalistExperimentBuilder, build_default_config_by_process_type()
 
 ### Community 110 - "generate_jv_pptx_bytes"
 Cohesion: 0.22
 Nodes (3): _fig_to_png_bytes(), generate_jv_pptx_bytes(), _add_figure()
 
 ### Community 116 - "JV-Analysis/app.py"
-Cohesion: 0.14
-Nodes (3): make_clickable(), _load_pptxgenjs(), measurement_link_html()
+Cohesion: 0.05
+Nodes (12): preview_html(), _scrollable_table_html(), make_clickable(), _load_pptxgenjs(), measurement_link_html(), author_counts(), author_figure(), _escape() (+4 more)
 
 ### Community 118 - "process_handling.py"
-Cohesion: 0.14
-Nodes (12): batch_process, create_step_description(), param_selection_buttons(), process_buttons(), flatten_layers(), make_table(), manufacturing_parameter, merge_step_data() (+4 more)
+Cohesion: 0.13
+Nodes (13): NOMAD process data: what the archive actually holds, batch_process, create_step_description(), param_selection_buttons(), process_buttons(), flatten_layers(), make_table(), manufacturing_parameter (+5 more)
 
-### Community 120 - "pandas"
-Cohesion: 0.05
-Nodes (8): extract_cycle_info(), _scrollable_table_html(), find_outliers(), remove_outliers(), author_counts(), filter_by_date(), time_counts(), test_keep_text_as_text_turns_formula_cells_into_unchanged_text()
-
-### Community 122 - "numpy"
-Cohesion: 0.10
-Nodes (10): _compact(), find_review(), image_fingerprint(), _jsonable(), load_reviews(), Review, save_review(), film() (+2 more)
+### Community 122 - "save_review"
+Cohesion: 0.20
+Nodes (6): find_review(), image_fingerprint(), _jsonable(), load_reviews(), Review, save_review()
 
 ### Community 125 - "test_api_calls.py"
 Cohesion: 0.18
 Nodes (11): _fake_query_all(), _linked(), _ref(), test_entry_id_from_reference(), test_get_samples_with_substrates_follows_entry_types(), test_get_samples_with_substrates_pairs_each_sample_with_its_substrate(), test_get_samples_with_substrates_skips_the_second_query_without_references(), test_index_linked_data_by_sample_accumulates_multiple_entries_per_sample() (+3 more)
+
+### Community 126 - "PlotManager"
+Cohesion: 0.05
+Nodes (3): _ordered_unique_values(), PlotManager, on_click()
 
 ### Community 127 - "AbsPL: Sweep vs. Single PL – Unterscheidung"
 Cohesion: 0.18
@@ -619,9 +648,9 @@ Nodes (5): _panel(), test_a_failed_filter_keeps_the_full_list_and_says_why(), te
 Cohesion: 0.13
 Nodes (4): test_j0rad_is_shown_in_the_unit_nomad_stores_it(), test_plots_use_axis_settings_every_plotly_version_accepts(), test_the_json_download_output_is_in_the_displayed_tree(), widgets_in()
 
-### Community 135 - "_gp_kernel_classes"
-Cohesion: 0.14
-Nodes (3): _build_gp(), _gp_kernel_classes(), __init__()
+### Community 135 - "._build_from_raw"
+Cohesion: 0.10
+Nodes (7): _csv(), _csv_block(), DataManager, measurement_table(), Dataset, jv_summary(), _validated_frame()
 
 ### Community 136 - "test_shared_upload_and_tables.py"
 Cohesion: 0.16
@@ -636,12 +665,20 @@ Cohesion: 0.21
 Nodes (12): _column(), _sheet(), test_a_formula_lab_id_is_read_back_into_its_columns(), test_a_lab_id_not_made_by_the_formula_fills_no_columns(), test_an_unknown_header_in_a_row_is_ignored(), test_parsed_lab_id_columns_land_in_the_sheet(), test_samples_are_written_beyond_the_formula_rows(), test_samples_fill_their_columns_below_the_example_row() (+4 more)
 
 ### Community 143 - ".write_fit_results_to_nomad"
-Cohesion: 0.10
-Nodes (5): MPPT_Analysis: traps of this app, _resample_fit_curve(), Writing results back to NOMAD, Known gaps (tracked, not silently fixed), edit_entry()
+Cohesion: 0.13
+Nodes (3): MPPT_Analysis: traps of this app, Writing results back to NOMAD, edit_entry()
 
 ### Community 145 - "evaluate.py"
 Cohesion: 0.09
 Nodes (12): annotation_stem(), extract_bars(), find_pairs(), main(), score_grains(), main(), read_points(), score() (+4 more)
+
+### Community 146 - "GroupManagementApp"
+Cohesion: 0.15
+Nodes (3): _esc(), GroupManagementApp, _list()
+
+### Community 147 - "AI_Assistant/plot_manager.py"
+Cohesion: 0.16
+Nodes (10): _aggregate(), _apply_filters(), build_figure(), _check_columns(), extract_plot_specs(), PlotSpec, PlotSpecError, _short_error() (+2 more)
 
 ### Community 149 - ".get_variables_from_widgets"
 Cohesion: 0.29
@@ -651,41 +688,45 @@ Nodes (3): create_validator(), on_submit(), number()
 Cohesion: 0.18
 Nodes (6): test_get_all_measurements_except_jv_fans_out_and_excludes_jv(), fake_post(), _Resp, seen(), get(), post()
 
+### Community 152 - "App_dashboard/data_manager.py"
+Cohesion: 0.17
+Nodes (13): AppEntry, build_voila_url(), _entry_keys(), is_admin(), _normalize_name(), notebook_exists(), order_categories(), parse_name_list() (+5 more)
+
 ### Community 154 - "test_jv_analysis.py"
 Cohesion: 0.13
 Nodes (4): test_dashboard_shows_the_manual_toggle(), walk(), test_filter_rows_offer_only_columns_the_jv_table_has(), test_plots_use_axis_settings_every_plotly_version_accepts()
 
-### Community 157 - "datetime"
-Cohesion: 0.10
-Nodes (11): ExperimentExcelBuilder, add_guide_sheet(), add_experiment_sheet(), generate_steps_for_process(), make_label(), lighten_color(), nomad_id_formula(), write_samples() (+3 more)
+### Community 157 - "load_generic_data"
+Cohesion: 0.14
+Nodes (10): _extract_ref_ids(), _flatten(), _is_number(), load_generic_data(), archive_query(), process(), _number_from_text(), _resolve_reference_ids() (+2 more)
 
-### Community 159 - "Voila-Apps-V2: peroTF NOMAD Analysis Apps monorepo"
-Cohesion: 0.09
-Nodes (10): generate_detailed_export_excel(), Change management: versions, commits, releases, graphify, Hard rules: apply to every edit in `apps/`, How the apps run: Voila on NORTH, Known environment gotcha: always tear down local test processes (Voila, kernels, Playwright), Known environment gotcha: every notebook bootstraps via `bootstrap.py`, never its own install cell, NOMAD process data: what the archive actually holds (+2 more)
+### Community 159 - "Global_analyzer/data_manager.py"
+Cohesion: 0.14
+Nodes (6): aggregate_results_per_sample(), merge_results_per_sample(), merged_result_column_names(), parse_uploaded_analysis_csv(), process_type_label(), result_type_label()
+
+### Community 162 - "JV-Analysis/plot_manager.py"
+Cohesion: 0.07
+Nodes (3): bin_numeric_column(), _flatten_multiindex_columns(), _flatten_multiindex_columns()
 
 ### Community 167 - "app_module"
-Cohesion: 0.12
-Nodes (5): test_the_app_starts_without_a_nomad_login_and_offers_the_demo(), app_module(), test_app_demo_load_end_to_end(), test_app_still_works_when_nomad_is_unreachable(), test_app_without_a_nomad_login_still_offers_upload_and_demo()
+Cohesion: 0.10
+Nodes (6): test_initialize_ui_without_login_builds_the_app(), test_the_app_starts_without_a_nomad_login_and_offers_the_demo(), app_module(), test_app_demo_load_end_to_end(), test_app_still_works_when_nomad_is_unreachable(), test_app_without_a_nomad_login_still_offers_upload_and_demo()
 
 ### Community 168 - "test_abspl_analysis.py"
 Cohesion: 0.13
 Nodes (8): _entry(), _loaded_manager(), test_batch_panel_offers_the_shared_abspl_filter(), test_changing_the_color_scheme_does_not_raise(), test_cycle_and_sweep_step_are_separate(), test_missing_cycle_defaults_to_zero_and_stays_filterable(), test_sweep_heatmap_uses_sweep_steps(), test_trace_order_sorts_traces_and_legend()
 
-### Community 169 - "_continuous_from_unit"
-Cohesion: 0.10
-Nodes (7): _balance_levels(), _center_value(), conference_matrix(), _continuous_from_unit(), _from_unit(), _levels(), orthogonal_array()
+### Community 169 - "Process_JV_Overview/utils.py"
+Cohesion: 0.12
+Nodes (6): clean_filename(), create_new_results_folder(), generate_detailed_export_excel(), is_running_in_jupyter(), save_combined_excel_data(), save_full_data_frame()
 
-### Community 171 - "Entry_Auditor/gui_components.py"
+### Community 171 - "FieldAuditPanel"
 Cohesion: 0.07
 Nodes (18): _batch_panel(), corrections_dataframe(), create_audit_tab(), _log(), _on_demo_click(), _on_load_progress(), _run_audit(), _show_results() (+10 more)
 
-### Community 172 - "ErrorHandler"
-Cohesion: 0.12
-Nodes (4): SEMApp, ErrorHandler, test_with_widget_prints_into_it(), test_without_widget_logs_and_stays_off_stdout()
-
 ### Community 174 - ".create_fitting_tab"
-Cohesion: 0.24
-Nodes (19): _after_data_change(), _clean(), _current_preview_key(), _curve_point_count(), get_current_param_values(), _get_curve(), on_clean_all(), on_clean_this() (+11 more)
+Cohesion: 0.23
+Nodes (20): _after_data_change(), _clean(), _current_preview_key(), _curve_point_count(), get_current_param_values(), _get_curve(), on_clean_all(), on_clean_this() (+12 more)
 
 ### Community 176 - "XRD_PF/utils.py"
 Cohesion: 0.18
@@ -694,10 +735,6 @@ Nodes (5): debug_print(), format_timestamp(), generate_output_filename(), safe_d
 ### Community 177 - "_PagedServer"
 Cohesion: 0.16
 Nodes (6): _PagedServer, test_get_all_batches_wth_data_reads_uploads_from_the_metadata_endpoint(), test_get_all_mppt_returns_entries_beyond_the_first_page(), test_get_ids_in_batch_warns_instead_of_asserting(), test_query_all_follows_every_page(), test_query_all_sets_default_page_size_and_timeout()
-
-### Community 180 - "SaveUI"
-Cohesion: 0.15
-Nodes (3): SaveUI, UVVisAuthenticationUI, UVVisSaveUI
 
 ### Community 181 - "FakeNomad"
 Cohesion: 0.11
@@ -717,7 +754,7 @@ Nodes (4): _assert_body_only(), test_access_token_get_token_sends_credentials_in
 
 ### Community 187 - "test_mppt_analysis.py"
 Cohesion: 0.05
-Nodes (12): _bind_app_modules(), _crossing(), _fit_for(), test_demo_data_is_in_the_real_nomad_convention(), test_every_model_reports_the_same_lifetime_energy_in_kwh_per_m2(), test_find_ts_finds_the_recovery_after_a_dip_inside_the_measured_window(), test_find_ts_has_nothing_to_stabilize_from_for_a_monotonic_decay(), test_fits_of_deselected_samples_are_dropped_and_a_new_batch_starts_clean() (+4 more)
+Nodes (15): _bind_app_modules(), _crossing(), _fit_for(), test_an_entry_without_rows_does_not_shift_the_entry_ids_of_the_others(), test_demo_data_is_in_the_real_nomad_convention(), test_every_model_reports_the_same_lifetime_energy_in_kwh_per_m2(), test_find_ts_finds_the_recovery_after_a_dip_inside_the_measured_window(), test_find_ts_has_nothing_to_stabilize_from_for_a_monotonic_decay() (+7 more)
 
 ### Community 188 - "test_excel_creator.py"
 Cohesion: 0.08
@@ -736,8 +773,8 @@ Cohesion: 0.15
 Nodes (6): _make_curve(), TestPlotAllTogether, TestPlotAreaQuartiles, TestPlotAreaStd, TestPlotBySample, TestPlotIndividualCurves
 
 ### Community 196 - "Excel Creator: user manual"
-Cohesion: 0.20
-Nodes (9): Contact, Excel Creator: user manual, Fixing a mistake after the upload, Known limits, Prefill from NOMAD (optional), Step by step, The file you get, Uploading the prefilled file (+1 more)
+Cohesion: 0.18
+Nodes (10): Contact, Excel Creator: user manual, Fixing a mistake after the upload, Inventory IDs of the substances, Known limits, Prefill from NOMAD (optional), Step by step, The file you get (+2 more)
 
 ### Community 197 - "_two_grain_result"
 Cohesion: 0.20
@@ -763,6 +800,14 @@ Nodes (3): _norm_cycle(), _norm_text(), should_include_curve()
 Cohesion: 0.11
 Nodes (19): plot_manager(), Architecture, Config, Core unification goals, General repo layout, Import convention, Imports, Linting (ruff) (+11 more)
 
+### Community 207 - "run_batch.py"
+Cohesion: 0.21
+Nodes (6): magnification_spread(), sample_name(), summarize_samples(), main(), params_json(), write_report()
+
+### Community 208 - "AI_Assistant: what must not be weakened"
+Cohesion: 0.33
+Nodes (3): AI_Assistant: what must not be weakened, is_allowed_model(), toolbox_url()
+
 ### Community 209 - "Design of Experiments: user manual"
 Cohesion: 0.22
 Nodes (8): Contact, Design of Experiments: user manual, Known limits, Tab 1: Setup & Variables, Tab 2: Results & Visualization, Tab 3: Export, The algorithms, What the app is for
@@ -779,9 +824,9 @@ Nodes (6): mods(), dm(), mods(), mods(), mods(), mods()
 Cohesion: 0.08
 Nodes (3): DataManager, fit_curve(), mask_removed_points()
 
-### Community 213 - "Global_analyzer/data_manager.py"
-Cohesion: 0.06
-Nodes (21): aggregate_results_per_sample(), apply_row_filters(), average_rows_per_sample(), exclude_samples(), fill_missing_with_zero(), filter_plot_data(), get_categorical_columns(), get_layer_type_options() (+13 more)
+### Community 213 - "DataFrame"
+Cohesion: 0.10
+Nodes (10): average_rows_per_sample(), fill_missing_with_zero(), get_categorical_columns(), get_layer_type_options(), label_column_roles(), samples_with_several_rows(), select_layer_row_per_sample(), split_column_roles() (+2 more)
 
 ### Community 215 - "parametrize"
 Cohesion: 0.22
@@ -807,9 +852,9 @@ Nodes (5): Excel_creator and `process_specs.py`, _catalog_labels(), _configs(), 
 Cohesion: 0.25
 Nodes (7): _discrete(), test_add_discrete_variable_succeeds(), test_every_algorithm_can_reach_the_top_fractional_level(), test_experiment_id_traces_a_shuffled_run_back_to_its_generated_row(), test_finalize_design_adds_centre_points_replicates_blocks_and_run_order(), test_orthogonal_arrays_reject_too_many_levels_instead_of_random_fallback(), test_random_sampling_produces_correct_shape()
 
-### Community 224 - "DesignOfExperiments/gui_components.py"
-Cohesion: 0.05
-Nodes (15): clean_filename(), create_new_results_folder(), is_running_in_jupyter(), save_combined_excel_data(), save_full_data_frame(), clean_filename(), create_new_results_folder(), generate_detailed_export_excel() (+7 more)
+### Community 224 - "openpyxl"
+Cohesion: 0.08
+Nodes (10): clean_filename(), create_new_results_folder(), generate_detailed_export_excel(), is_running_in_jupyter(), save_combined_excel_data(), save_full_data_frame(), clean_filename(), create_new_results_folder() (+2 more)
 
 ### Community 225 - "fixture"
 Cohesion: 0.25
@@ -832,12 +877,8 @@ Cohesion: 0.29
 Nodes (6): 1. Search, 2. Choose uploads, 3. Repair, Before you start, Reprocess Uploads: User Manual, What it never does
 
 ### Community 230 - "Entry_Auditor/data_manager.py"
-Cohesion: 0.08
-Nodes (21): backup_location(), _data_root(), discover_present_entry_types(), download_file(), _dump_archive_text(), _extract_ref_ids(), _flatten(), get_value_at_flat_path() (+13 more)
-
-### Community 231 - "ProcessJVOverviewApp"
-Cohesion: 0.23
-Nodes (3): format_date(), format_error(), ProcessJVOverviewApp
+Cohesion: 0.10
+Nodes (7): backup_location(), _data_root(), _dump_archive_text(), get_value_at_flat_path(), _parse_archive_text(), read_correction_logs(), _verify()
 
 ### Community 233 - "_categorical"
 Cohesion: 0.33
@@ -848,8 +889,8 @@ Cohesion: 0.20
 Nodes (9): _record_put(), fake_put(), _Reply, test_list_raw_folder_lists_files_only_and_tolerates_a_missing_folder(), fake_get(), test_put_raw_file_for_a_backup_never_overwrites_and_never_reprocesses(), test_put_raw_file_refuses_path_tricks_before_any_request(), test_put_raw_file_reports_nomads_refusals_as_conflicts() (+1 more)
 
 ### Community 236 - "api_calls.py"
-Cohesion: 0.08
-Nodes (28): _fetch_mppt(), entry_id_from_reference(), _entry_type_query(), _exactly_one(), get_all_batches_wth_data(), get_all_measurements_except_JV(), get_all_mppt(), get_batch_ids() (+20 more)
+Cohesion: 0.09
+Nodes (25): fetch_entry_files(), entry_id_from_reference(), _exactly_one(), get_all_batches_wth_data(), get_batch_ids(), get_batch_ids_with_authors(), get_efficiencies(), get_entry_data() (+17 more)
 
 ### Community 237 - "Step by step"
 Cohesion: 0.12
@@ -859,21 +900,21 @@ Nodes (15): 1. Select batches, 2. Parameter Summary, 3. Filters, 4. Plotting, 5.
 Cohesion: 0.40
 Nodes (4): _gui_with_row(), test_a_typo_in_a_number_is_reported_not_turned_into_zero(), test_an_invalid_range_is_reported_as_an_error_too(), test_comma_decimals_still_parse()
 
-### Community 239 - "read_manual"
-Cohesion: 0.20
-Nodes (8): show(), read_manual(), test_the_app_shows_its_manual_above_the_tabs(), widgets_in(), test_dashboard_shows_the_manual(), widgets_in(), test_the_app_shows_its_manual_and_no_linter_comment(), widgets_in()
-
 ### Community 240 - "manual_panel"
-Cohesion: 0.15
-Nodes (3): manual_panel(), test_manual_is_found_next_to_the_app_file(), test_panel_renders_only_when_opened()
+Cohesion: 0.10
+Nodes (11): manual_panel(), show(), read_manual(), test_the_app_shows_its_manual_above_the_tabs(), widgets_in(), test_dashboard_shows_the_manual(), widgets_in(), test_the_app_shows_its_manual_and_no_linter_comment() (+3 more)
 
-### Community 241 - "suggest_next_experiments"
-Cohesion: 0.13
-Nodes (7): _batch_warning(), _expected_improvement(), _fit_warnings(), _grouped_loo(), _kernel_parts(), _posterior(), suggest_next_experiments()
+### Community 241 - "numpy"
+Cohesion: 0.07
+Nodes (28): _batch_warning(), _build_gp(), _check_categoricals(), _complete_rows(), _correlated_pairs(), _design_matrix(), detect_integer_columns(), estimate_max_bo_steps() (+20 more)
 
 ### Community 242 - "EntryAuditSession"
-Cohesion: 0.09
-Nodes (7): audit_catalog(), discover_process_types(), entry_type_label(), EntryAuditSession, get_ids_in_batch_tolerant(), get_sample_links_chunked(), is_locked()
+Cohesion: 0.08
+Nodes (8): audit_catalog(), discover_present_entry_types(), discover_process_types(), entry_type_label(), EntryAuditSession, get_ids_in_batch_tolerant(), get_sample_links_chunked(), is_locked()
+
+### Community 243 - "llm_backends.py"
+Cohesion: 0.10
+Nodes (6): api_key_from_env(), describe_error(), KitToolboxBackend, Reply, strip_reasoning(), system_prompt()
 
 ### Community 244 - "fixture"
 Cohesion: 0.50
@@ -882,6 +923,10 @@ Nodes (3): _bind_app_modules(), two_var_data(), two_vars()
 ### Community 245 - "test_a_failed_sample_query_is_shown_and_nothing_is_prefilled"
 Cohesion: 0.50
 Nodes (3): test_a_failed_generation_shows_the_error_and_offers_no_download(), broken(), test_a_failed_sample_query_is_shown_and_nothing_is_prefilled()
+
+### Community 246 - "ErrorHandler"
+Cohesion: 0.19
+Nodes (3): ErrorHandler, test_with_widget_prints_into_it(), test_without_widget_logs_and_stays_off_stdout()
 
 ### Community 247 - "test_get_all_batches_wth_data_asks_only_for_ids_in_upload_chunks"
 Cohesion: 0.33
@@ -908,36 +953,36 @@ Cohesion: 0.14
 Nodes (12): _bo_dataset(), test_bo_suggestions_table_scrolls_sideways(), test_create_bo_loo_plot_and_importance_plot_render(), test_suggest_next_experiments_batch_spreads_out_instead_of_clustering(), test_suggest_next_experiments_first_pick_is_the_single_step_bo_choice(), test_suggest_next_experiments_log_target_rejects_non_positive_values(), test_suggest_next_experiments_loo_r2_is_high_on_smooth_data_and_ranges_bracket_mean(), test_suggest_next_experiments_rejects_out_of_range_suggestion_count() (+4 more)
 
 ### Community 266 - "test_process_handling.py"
-Cohesion: 0.33
-Nodes (11): columns(), evaporation(), make_batch_process(), source(), test_abbreviated_table_keeps_every_source(), test_different_process_classes_stay_separate_step_types(), test_field_filled_in_one_variation_only_keeps_one_value_per_row(), test_parameter_buttons_map_values_to_their_samples_and_skip_missing_ones() (+3 more)
+Cohesion: 0.13
+Nodes (13): _gp_kernel_classes(), __init__(), columns(), evaporation(), make_batch_process(), source(), test_abbreviated_table_keeps_every_source(), test_different_process_classes_stay_separate_step_types() (+5 more)
 
 ### Community 303 - "grain_core.py"
 Cohesion: 0.07
-Nodes (34): analyze_cross_section(), _absorb_small(), analyze(), analyze_auto(), apply_edits(), boundary_map(), choose_preset(), clip_bright() (+26 more)
+Nodes (35): analyze_cross_section(), restrict_to_film(), _absorb_small(), analyze(), analyze_auto(), apply_edits(), boundary_map(), choose_preset() (+27 more)
 
 ### Community 312 - "SamplesDashboardApp"
 Cohesion: 0.17
 Nodes (3): _esc(), SamplesDashboardApp, _stamp()
 
-### Community 313 - "north.py"
-Cohesion: 0.31
-Nodes (4): _cwd_parts(), get_upload_id(), get_uploads_path(), _uploads_index()
-
-### Community 314 - "pce_after_1000h"
-Cohesion: 0.14
-Nodes (13): _has_value(), _has_value_or_text(), stored_fit_from_archive(), stored_fit_row(), Fits already stored in NOMAD, MPPT_Analysis fitting: how it works, Power sign convention, References (+5 more)
+### Community 314 - "crossing_time"
+Cohesion: 0.20
+Nodes (19): The 6 models, The figures of merit (every model computes all of these), The real-else-extrapolated-else-NaN policy, biexponential_params(), calculate_ley(), crossing_time(), erfc_params(), exponential_params() (+11 more)
 
 ### Community 315 - "EQE Analysis: user manual"
 Cohesion: 0.25
 Nodes (7): Contact, Data it needs, EQE Analysis: user manual, How the numbers are computed, Known limits, Step by step, What the app is for
 
-### Community 316 - "run_random_forest"
-Cohesion: 0.21
-Nodes (7): _check_categoricals(), _complete_rows(), _correlated_pairs(), _design_matrix(), run_random_forest(), sample_groups(), select_numeric_feature_columns()
+### Community 316 - ".load_all_data_for_summary"
+Cohesion: 0.18
+Nodes (3): _is_scalar(), MeasurementRow, mpp_result_rows()
 
 ### Community 322 - "csv_safe"
-Cohesion: 0.17
-Nodes (6): csv_safe(), escape_formula_text(), test_csv_safe_escapes_text_cells_and_labels_but_not_numbers(), test_csv_safe_handles_duplicate_column_labels(), test_ordinary_text_numbers_and_missing_values_stay_unchanged(), test_text_that_would_run_as_a_formula_gets_an_apostrophe()
+Cohesion: 0.13
+Nodes (9): Hard rules: apply to every edit in `apps/`, csv_safe(), escape_formula_text(), keep_text_as_text(), test_csv_safe_escapes_text_cells_and_labels_but_not_numbers(), test_csv_safe_handles_duplicate_column_labels(), test_keep_text_as_text_turns_formula_cells_into_unchanged_text(), test_ordinary_text_numbers_and_missing_values_stay_unchanged() (+1 more)
+
+### Community 325 - "experiment_excel_builder.py"
+Cohesion: 0.13
+Nodes (9): ExperimentExcelBuilder, add_guide_sheet(), add_experiment_sheet(), generate_steps_for_process(), make_label(), lighten_color(), nomad_id_formula(), write_samples() (+1 more)
 
 ### Community 327 - "_mpp_entry"
 Cohesion: 0.18
@@ -946,6 +991,10 @@ Nodes (9): _mpp_entry(), test_load_all_data_for_summary_keeps_every_entry_per_sa
 ### Community 328 - "_decay"
 Cohesion: 0.24
 Nodes (3): _decay(), TestFindOutliers, TestRemoveOutliers
+
+### Community 330 - "_FakeOpenAI"
+Cohesion: 0.22
+Nodes (6): _FakeOpenAI, test_backend_checks_the_model_again_before_every_request(), test_backend_failure_leaves_the_conversation_unchanged(), test_backend_refuses_a_model_not_on_the_list(), test_backend_streams_and_keeps_the_conversation(), test_requests_hold_the_tables_and_the_question_only()
 
 ### Community 331 - "nomad"
 Cohesion: 0.29
@@ -967,11 +1016,11 @@ Nodes (6): _plot_dm(), _rebuild(), test_a_result_datetime_next_to_a_process_date
 Cohesion: 0.36
 Nodes (6): _cwd(), test_git_cloned_repo_keeps_the_repo_folder(), test_outside_an_uploads_mount_falls_back(), test_unpacked_repo(), test_upload_named_uploads_does_not_shadow_the_mount(), test_windows_separators()
 
-### Community 339 - "run_batch.py"
-Cohesion: 0.21
-Nodes (6): magnification_spread(), sample_name(), summarize_samples(), main(), params_json(), write_report()
+### Community 340 - "AI Assistant: user manual"
+Cohesion: 0.22
+Nodes (8): AI Assistant: user manual, Charts, Costs and limits of the service, How to use it, Known limits, What the AI gets, What the app is for, Where the data goes
 
-### Community 341 - "EQE_Analysis/diagnostic_helper.py"
+### Community 341 - "add_diagnostic_button_to_app"
 Cohesion: 0.22
 Nodes (5): add_diagnostic_button_to_app(), _on_click(), _on_mj_click(), diagnose_eqe_loading(), diagnose_multijunction()
 
@@ -991,17 +1040,17 @@ Nodes (5): _prefixed(), test_audit_catalog_is_batch_sample_substrate_and_the_bat
 Cohesion: 0.29
 Nodes (7): _rf_dataset(), test_run_random_forest_counts_samples_not_pixels(), test_run_random_forest_flags_strongly_correlated_parameters(), test_run_random_forest_numeric_partial_dependence_follows_the_effect(), test_run_random_forest_reports_cross_validated_r2_and_ranks_real_effect_first(), test_run_random_forest_reports_rows_lost_to_missing_values(), test_run_random_forest_warns_below_recommended_sample_count()
 
-### Community 346 - "ml_analysis.py"
-Cohesion: 0.17
-Nodes (5): detect_integer_columns(), estimate_max_bo_steps(), _fit_quietly(), is_measured_parameter(), _partial_dependence()
-
-### Community 347 - "MPPT Analysis: user manual"
-Cohesion: 0.22
-Nodes (7): Contact, Data it needs, Known limits, MPPT Analysis: user manual, Step by step, What the app is for, What the figures of merit mean
+### Community 347 - "MPPT_Analysis fitting: how it works"
+Cohesion: 0.13
+Nodes (12): stored_fit_from_archive(), Fits already stored in NOMAD, MPPT_Analysis fitting: how it works, Power sign convention, References, Contact, Data it needs, Known limits (+4 more)
 
 ### Community 348 - "_remaining_fields"
 Cohesion: 0.14
 Nodes (4): _flatten_process_entry(), _is_datetime_key(), _remaining_fields(), _solution_columns()
+
+### Community 349 - "AI_Assistant/conftest.py"
+Cohesion: 0.32
+Nodes (3): demo(), mods(), _no_configured_keys()
 
 ### Community 351 - "_wrapped_archive"
 Cohesion: 0.33
@@ -1015,6 +1064,10 @@ Nodes (6): _categorical_dataset(), test_run_random_forest_drops_single_level_cat
 Cohesion: 0.33
 Nodes (6): _noisy_bo_dataset(), test_suggest_next_experiments_is_deterministic_for_a_fixed_seed(), test_suggest_next_experiments_learns_noise_and_ard_length_scales(), test_suggest_next_experiments_noisy_batch_stays_diverse(), test_suggest_next_experiments_respects_integer_bounds_and_fixed_values(), test_suggest_next_experiments_uses_best_prediction_not_best_measurement_as_incumbent()
 
+### Community 358 - "north.py"
+Cohesion: 0.31
+Nodes (4): _cwd_parts(), get_upload_id(), get_uploads_path(), _uploads_index()
+
 ### Community 359 - "_plot_manager"
 Cohesion: 0.40
 Nodes (5): _plot_manager(), test_create_box_plot_with_bin_count_creates_one_trace_per_bin_in_order(), test_create_scatter_plot_adds_expected_trace(), test_create_scatter_plot_colors_by_category(), test_prepare_plot_data_material_type_without_material_column_raises()
@@ -1023,9 +1076,13 @@ Nodes (5): _plot_manager(), test_create_box_plot_with_bin_count_creates_one_trac
 Cohesion: 0.33
 Nodes (4): _FakeResponse, test_download_raw_file_quotes_path_and_returns_bytes(), fake_get(), test_download_raw_file_raises_on_http_error()
 
-### Community 365 - "_pip_install"
-Cohesion: 0.20
-Nodes (6): _app_install_marker(), _build_isolation_args(), _install_app(), _install_shared(), _pip_install(), _shared_install_marker()
+### Community 366 - "filter_plot_data"
+Cohesion: 0.33
+Nodes (3): apply_row_filters(), exclude_samples(), filter_plot_data()
+
+### Community 367 - "test_every_substance_is_followed_by_its_inventory_id_column"
+Cohesion: 0.40
+Nodes (4): _chemical_id_sheet(), header_labels_of(), test_every_substance_is_followed_by_its_inventory_id_column(), test_inventory_id_cells_are_text()
 
 ### Community 371 - "_constraint_dataset"
 Cohesion: 0.50
@@ -1047,33 +1104,21 @@ Nodes (3): _batch_dataset(), test_suggest_next_experiments_models_batch_offsets(
 Cohesion: 0.67
 Nodes (3): _pixel_metadata_df(), test_outlier_flags_align_with_pca_points_when_sample_ids_repeat(), test_run_pca_counts_each_sample_once_and_returns_source_index()
 
-### Community 383 - "override_name"
-Cohesion: 0.18
-Nodes (5): changed_uploads(), effective_authors(), known_authors(), override_name(), uploads_table()
-
 ### Community 384 - "_flat"
 Cohesion: 0.50
 Nodes (3): _flat(), test_correction_changes_only_the_audited_path_not_every_same_leaf_name(), test_correction_follows_single_item_lists_and_numbered_lists()
 
-### Community 385 - "usage_log_dir"
-Cohesion: 0.18
-Nodes (6): overrides_path(), Training data from the app (for developers), Layout, log_notebook_usage(), usage_log_dir(), Notebook
+### Community 385 - "Voila-Apps-V2: peroTF NOMAD Analysis Apps monorepo"
+Cohesion: 0.17
+Nodes (10): Change management: versions, commits, releases, graphify, How the apps run: Voila on NORTH, Known environment gotcha: always tear down local test processes (Voila, kernels, Playwright), Known environment gotcha: `display()` inside a widget callback needs an `Output()` under Voila, Known environment gotcha: every notebook bootstraps via `bootstrap.py`, never its own install cell, Layout, Voila-Apps-V2: peroTF NOMAD Analysis Apps monorepo (+2 more)
 
 ### Community 404 - "._gui"
 Cohesion: 0.13
 Nodes (8): test_filters_tab_comes_right_after_parameter_summary_and_owns_the_filter_widgets(), contains(), test_filters_tab_has_a_confirm_button_that_flags_unconfirmed_edits(), test_package_is_started_as_a_download_with_a_summary(), test_the_app_starts_without_a_nomad_login(), test_the_batch_list_filters_by_every_mppt_class(), test_without_a_login_the_batch_list_is_never_asked_for(), TestFitResultsTablePixelColumn
 
-### Community 411 - "ndarray"
-Cohesion: 0.20
-Nodes (6): _first_row_per_sample(), _log_probability_within(), _one_hot(), _r2(), _sobol_unit(), process_unit()
-
-### Community 415 - "save_overrides"
-Cohesion: 0.25
-Nodes (5): _fingerprint(), OverridesChangedError, OverridesFile, read_overrides(), save_overrides()
-
-### Community 416 - "html"
-Cohesion: 0.07
-Nodes (14): create_resizable_plot(), display_resizable_plot(), ResizablePlotWidget, create_resizable_plot(), display_resizable_plot(), ResizablePlotWidget, test_resizable_plot(), create_resizable_plot() (+6 more)
+### Community 416 - "ipywidgets"
+Cohesion: 0.05
+Nodes (13): create_resizable_plot(), display_resizable_plot(), ResizablePlotWidget, create_experiment_app(), main(), create_resizable_plot(), display_resizable_plot(), ResizablePlotWidget (+5 more)
 
 ### Community 431 - "CI Per-Suite Test Matrix Job"
 Cohesion: 0.60
@@ -1083,45 +1128,37 @@ Nodes (5): CI Workflow (GitHub Actions), CI Test Suite Discovery Job, CI Ruff Li
 Cohesion: 0.33
 Nodes (5): Attribution, Known limits, Loading, Overview, Samples Dashboard: User Manual
 
-### Community 446 - "._on_auth_success"
-Cohesion: 0.29
-Nodes (3): get_batches_with_uploads(), parse_batch_id(), extract_date()
-
-### Community 450 - "Annotating grains in ImageJ / Fiji"
-Cohesion: 0.29
-Nodes (6): Annotating grains in ImageJ / Fiji, Other dev tools in this folder, Steps, Using the result, What counts as a grain, Which images, in which order
+### Community 455 - "usage_log_dir"
+Cohesion: 0.10
+Nodes (12): log_navigation(), overrides_path(), Annotating grains in ImageJ / Fiji, Other dev tools in this folder, Steps, Training data from the app (for developers), Using the result, What counts as a grain (+4 more)
 
 ### Community 459 - "_thermo_tiff"
 Cohesion: 0.50
 Nodes (3): test_a_thermo_tiff_without_pixel_width_has_no_pixel_size(), test_thermo_fisher_tiffs_give_pixel_size_and_lose_the_data_bar(), _thermo_tiff()
 
-### Community 463 - "test_an_entry_without_rows_does_not_shift_the_entry_ids_of_the_others"
-Cohesion: 0.40
-Nodes (3): test_an_entry_without_rows_does_not_shift_the_entry_ids_of_the_others(), test_power_sign_is_detected_per_entry_not_flipped_blindly(), _two_point_rows()
-
-### Community 476 - "test_a_hanging_pip_install_counts_as_failed"
-Cohesion: 0.50
-Nodes (3): test_a_hanging_pip_install_counts_as_failed(), test_pip_gets_network_limits_and_an_overall_timeout(), run()
+### Community 470 - "_has_value"
+Cohesion: 0.22
+Nodes (4): _has_value(), _has_value_or_text(), _resample_fit_curve(), stored_fit_row()
 
 ## Knowledge Gaps
-- **170 isolated node(s):** `abspl-analysis`, `app-dashboard`, `data-tools`, `designofexperiments`, `eqe-analysis` (+165 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2989 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **302 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **179 isolated node(s):** `ai-assistant`, `abspl-analysis`, `app-dashboard`, `data-tools`, `designofexperiments` (+174 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 3110 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **287 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `PlotUI` connect `PlotUI` to `._make_move_down_handler`, `.get_disabled_variables`, `.get_widget`, `JVAnalysisApp`, `._remove_plot_type`, `.set_reorder_update_callback`, `._on_variable_order_state_change`, `.get_plot_selections`, `ipywidgets`, `.set_plot_callback`, `.update_variable_reorder`?**
-  _High betweenness centrality (0.044) - this node is a cross-community bridge._
+- **Why does `PlotManager` connect `PlotManager` to `.create_jv_best_per_condition_plot`, `JV-Analysis/plot_manager.py`, `._create_matching_curves_data`, `._create_jv_cells_plot`, `._mask_boundary_zero_point`, `plotting_string_action`, `.create_enhanced_jv_curve_plot`, `.create_hysteresis_boxplot`, `.create_boxplot`?**
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Are the 76 inferred relationships involving `clear_output()` (e.g. with `._init_batch_selection()` and `._load_data_from_selection()`) actually correct?**
   _`clear_output()` has 76 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `abspl-analysis`, `app-dashboard`, `data-tools` to the rest of the system?**
-  _170 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `io` be split into smaller, more focused modules?**
-  _Cohesion score 0.04131326949384405 - nodes in this community are weakly interconnected._
-- **Why does `DataManager` connect `DataManager` to `pandas`, `get_ids_in_batch`, `.write_fit_results_to_nomad`?**
+- **What connects `ai-assistant`, `abspl-analysis`, `app-dashboard` to the rest of the system?**
+  _179 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `AI_Assistant/data_manager.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.10591133004926108 - nodes in this community are weakly interconnected._
+- **Why does `SampleDataExplorer` connect `SampleDataExplorer` to `clear_output`, `api_calls.py`, `Global_analyzer: traps of this app`, `Process_JV_Overview/app.py`, `AnalysisDataHandlersMixin`, `.display`, `HySprintDataLoader`, `._rebuild_full_analysis_dataframe`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **Should `test_global_analyzer.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.01680672268907563 - nodes in this community are weakly interconnected._
-- **Why does `GUIComponents` connect `GUIComponents` to `._build_full_fit_results_df`, `._create_write_to_nomad_section`, `.create_fitting_tab`, `MPPT_Analysis/gui_components.py`, `.create_sample_selector`?**
-  _High betweenness centrality (0.027) - this node is a cross-community bridge._
+- **Should `io` be split into smaller, more focused modules?**
+  _Cohesion score 0.041434028798119305 - nodes in this community are weakly interconnected._
+- **Why does `JVAnalysisApp` connect `JVAnalysisApp` to `csv_safe`, `._create_debug_dashboard`, `start_download`, `._build_theresa_jv_plot`, `EnhancedJVCurveAnalysisUI`, `._create_filtered_curves_data`, `manual_panel`, `JV-Analysis/app.py`, `ErrorHandler`?**
+  _High betweenness centrality (0.031) - this node is a cross-community bridge._

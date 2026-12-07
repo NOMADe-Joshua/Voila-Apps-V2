@@ -16,78 +16,7 @@ import pandas as pd
 
 from perotf_utils.api_calls import get_all_JV, get_ids_in_batch, get_sample_description
 from perotf_utils.error_handler import ErrorHandler
-
-
-def extract_status_from_metadata(data, metadata):
-    """
-    Extract status from API metadata containing filename
-    """
-    import re
-
-    # Look for filename in metadata
-    filename_candidates = [
-        metadata.get("mainfile", ""),
-        metadata.get("upload_name", ""),
-        metadata.get("entry_name", ""),
-        metadata.get("filename", ""),
-        # Also check in data if filename is stored there
-        data.get("data_file", "") if isinstance(data, dict) else "",
-    ]
-
-    for candidate in filename_candidates:
-        if candidate:
-            # Extract status from filename like "HZB_JJ_1_B_C-8.JJ_1_B_8_L1_jv.jv.txt"
-            status_match = re.search(r"_([LD]\d+)(?:_3min)?_", candidate)
-            if not status_match:
-                status_match = re.search(r"([LD]\d+)", candidate)
-
-            if status_match:
-                return status_match.group(1)
-
-    return "N/A"
-
-
-def extract_px_and_cycle_info(*texts):
-    """Extract px and cycle identifiers from description/file-name text.
-
-    Supports these cases:
-    - pxN
-    - Cycle_M
-    - pxNCycle_M
-    - no px/cycle info
-    """
-    import re
-
-    combined_pattern = re.compile(r"px(?P<px>\d+)Cycle_(?P<cycle>\d+)", re.IGNORECASE)
-    px_pattern = re.compile(r"px(?P<px>\d+)(?!Cycle)", re.IGNORECASE)
-    cycle_pattern = re.compile(r"Cycle_(?P<cycle>\d+)", re.IGNORECASE)
-
-    px_number = None
-    cycle_number = None
-
-    for text in texts:
-        if not text:
-            continue
-
-        combined_match = combined_pattern.search(str(text))
-        if combined_match:
-            if px_number is None:
-                px_number = f"px{combined_match.group('px')}"
-            if cycle_number is None:
-                cycle_number = int(combined_match.group("cycle"))
-            continue
-
-        if px_number is None:
-            px_match = px_pattern.search(str(text))
-            if px_match:
-                px_number = f"px{px_match.group('px')}"
-
-        if cycle_number is None:
-            cycle_match = cycle_pattern.search(str(text))
-            if cycle_match:
-                cycle_number = int(cycle_match.group("cycle"))
-
-    return px_number, cycle_number
+from perotf_utils.jv_naming import extract_px_and_cycle_info, extract_status_from_metadata
 
 
 class DataManager:

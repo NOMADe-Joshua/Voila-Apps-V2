@@ -119,6 +119,9 @@ PEROTF_API_ENDPOINT = "/nomad-oasis/api/v1"
 # --- Who sees the Administration group (NOMAD usernames) ---
 PEROTF_ADMIN_USERS = "admin.account,second.admin"
 
+# --- AI Assistant (leave empty until a service account key exists; users type their own) ---
+PEROTF_KIT_TOOLBOX_API_KEY = ""
+
 # --- Outbound network (only if the container needs a proxy) ---
 HTTP_PROXY = "http://proxy.example.org:3128"
 HTTPS_PROXY = "http://proxy.example.org:3128"
@@ -137,6 +140,8 @@ NO_PROXY = "localhost,127.0.0.1"
 | `PEROTF_DASHBOARD_HIDE_APPS` | some apps should not appear on this Oasis's dashboard | Comma-separated app folder names or card names (case and spaces ignored). Hidden apps stay in the upload and can still be opened directly. |
 | `PEROTF_DASHBOARD_SHOW_APPS` | only a few apps should appear | Same format; when set, only these cards are shown (a hidden one stays hidden). The Administration group stays hidden for non-admins either way. |
 | `PEROTF_DASHBOARD_GROUP_ORDER` | the dashboard groups should come in another order | Group names to list first, e.g. `Utilities & Calculators, Device Characterization`; the others follow in their usual order. |
+| `PEROTF_KIT_TOOLBOX_API_KEY` | the AI Assistant should work without each user typing in their own key | Key of the KIT KI-Toolbox (`https://ki-toolbox.scc.kit.edu/api/v1`). Only a service account's key belongs here: the SCC requires one for a permanent service (created by the ITB, activated via ki-toolbox@scc.kit.edu), and everyone with access to the upload can read this file. Never a personal key. |
+| `PEROTF_KIT_TOOLBOX_URL` | the AI Assistant should use another KIT endpoint | For example the LiteLLM route `https://litellm.scc.kit.edu`, whose keys can have their own budget and expiry date. Only https addresses at kit.edu are accepted. |
 | `HTTP_PROXY`, `HTTPS_PROXY` | the container has no direct outbound route | Applied *before* `pip install shared/` runs, because pip may fetch `hatchling` from PyPI to build it. |
 | `NO_PROXY` | whenever a proxy is set | Hosts reached *without* the proxy. Defaults to `localhost,127.0.0.1`. Only add the Oasis host if a direct call to it actually works from the container. |
 

@@ -76,6 +76,7 @@ shared/perotf_utils/        # DO NOT DUPLICATE ANYTHING FROM HERE
     upload_backups.py       # backups + change logs in the changed entry's own upload (hidden names)
     table_utils.py          # csv_safe / keep_text_as_text for exports, pivot_by_group
     process_specs.py        # process catalog (Excel labels, archive paths, Excel_creator controls), see below
+    jv_naming.py            # pixel, cycle and status from JV file names (JV-Analysis, Process_JV_Overview, AI_Assistant)
 shared/utils.ipynb          # admin notebook (old usage dashboard + backup zip), not an app
 tests/<AppName>/            # ONE folder per app, at repo root, never inside apps/
     conftest.py
@@ -92,7 +93,7 @@ Two app shapes exist after the migration from the old flat repo
 - **Modular apps** (JV-Analysis, Process_JV_Overview, EQE_Analysis,
   AbsPL_Analysis, UVVis_Analyzer, XRD_PF, DesignOfExperiments, Excel_creator,
   Reprocess_Uploads, SEM_crystal_counter, Global_analyzer, Entry_Auditor,
-  MPPT_Analysis, Group_Management, Samples_Dashboard):
+  MPPT_Analysis, Group_Management, Samples_Dashboard, AI_Assistant):
   `app.py` plus modules, and a notebook with exactly 3 code cells (bootstrap,
   `log_notebook_usage()`, start the app).
 - **Notebook apps** (all others): the analysis code still lives in the
@@ -371,7 +372,9 @@ side.
   ruleset).
 - `Process_JV_Overview` keeps its own copies of JV-Analysis modules
   (`plot_manager`, `utils`, `resizable_plot_utility`, ...) that have drifted
-  slightly; consolidating them is a separate change.
+  slightly; consolidating them is a separate change. The pixel/cycle/status
+  helpers of both `data_manager`s were identical and moved to
+  `perotf_utils.jv_naming` (2026-12-03).
 - The `KIT_` lab-ID prefix is still written literally in `Excel_creator`
   (`sheet_experiment.LAB_ID_PREFIX`, used by the Nomad ID formula and by
   `nomad_prefill`) and `Data_Tools` (renamers). If it should become
@@ -454,6 +457,23 @@ side.
   be imported. Saving keeps a `.bak` and refuses when the file changed since it was
   loaded. It reads `main_author` from one `entries/query` of the sample entry type
   (owner `admin`, falling back to `visible`) and writes nothing to NOMAD.
+- **AI_Assistant sends research data to an AI** (experimental, 2026-12-03; open to everyone
+  with access to the app, user decision). Only the KIT KI-Toolbox with three KIT-hosted models
+  (Mistral 4 Small, DeepSeek V4 Flash, GLM-5.3 Flash, as the `alias.*-local` ids); a Claude mode
+  was removed again the same day (user decision). Not yet run against the real KI-Toolbox, and
+  whether the NORTH container reaches it is unchecked. No key is configured on the Oasis
+  (`PEROTF_KIT_TOOLBOX_API_KEY` empty, users type their own per session); a shared key needs a
+  service account (ITB, then ki-toolbox@scc.kit.edu). It loads everything that refers to the
+  batches' samples and reports what it does not send; the prompt holds an overview (variations,
+  recipes, statistics per variation, a catalog of every process parameter as a feature) and the
+  model looks up details through a closed query schema over the loaded tables
+  (`query_manager`); units of process parameters come from
+  `apps/AI_Assistant/schema_units.json`, generated from the backend sources by
+  `scripts/build_schema_units.py` (rerun after a schema change in nomad-baseclasses or
+  nomad-perotf). Only units are generated so far: the schema has descriptions for about a fifth
+  of its quantities, and a data guide for the prompt is still to be written.
+  `apps/AI_Assistant/CLAUDE.md` lists what must not be weakened, including that Claude Code
+  sessions do not open `oasis_local_config.py`.
 - **`bootstrap.py` installs every app's modules as top-level modules** into
   site-packages (`packages = ["."]`: `data_manager.py`, `app.py`, ... of the
   last installed app, also in the dev `.venv`). An app's own folder comes first

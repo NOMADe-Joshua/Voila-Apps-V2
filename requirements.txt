@@ -31,3 +31,7 @@ tqdm>=4.65
 scikit-learn>=1.3
 scikit-image>=0.19
 anywidget
+
+# AI_Assistant: KIT KI-Toolbox (OpenAI-compatible API)
+openai>=1.40
+mistune>=3.0
