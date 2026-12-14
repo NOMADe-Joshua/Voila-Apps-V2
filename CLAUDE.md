@@ -17,7 +17,7 @@ never the code; users cannot edit or re-run cells. Everything interactive after
 that first run happens in ipywidgets callbacks. What follows from that:
 
 - **On the Oasis** the `voila` NORTH tool runs the notebooks in a per-user
-  container with the repo upload mounted (`/home/jovyan/uploads/<hash>/`); the
+  container with the repo upload mounted (`/home/jovyan/projects/<upload id>/`, `uploads/` before NOMAD 2.0.2); the
   App Dashboard links into it via `NORTH_ENDPOINT`. NOMAD sets
   `NOMAD_CLIENT_ACCESS_TOKEN`, `NOMAD_CLIENT_USER` and `JUPYTERHUB_USER` there,
   so apps authenticate without a login. Outside NORTH they fall back to
@@ -71,7 +71,7 @@ shared/perotf_utils/        # DO NOT DUPLICATE ANYTHING FROM HERE
     manual.py               # manual_panel(__file__): the app's manual.md behind a Manual button
     error_handler.py, plotting_utils.py, process_handling.py
     widget_cleanup.py       # close_widgets/live_widgets/UiRebuild: close what a refresh replaces
-    north.py                # get_current_user/get_upload_id/get_uploads_path under a NORTH tool
+    north.py                # get_current_user/get_upload_id/get_uploads_path under a NORTH tool (mount: projects/ since NOMAD 2.0.2, uploads/ before)
     consistency.py          # field-consistency helpers (Entry_Auditor)
     upload_backups.py       # backups + change logs in the changed entry's own upload (hidden names)
     table_utils.py          # csv_safe / keep_text_as_text for exports, pivot_by_group

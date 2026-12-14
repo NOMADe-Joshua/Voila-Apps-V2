@@ -26,6 +26,25 @@ def test_upload_named_uploads_does_not_shadow_the_mount(monkeypatch):
     assert north.get_uploads_path() == "uploads/uploads/apps"
 
 
+def test_projects_mount_of_nomad_2_0_2(monkeypatch):
+    """NOMAD 2.0.2 mounts an upload at projects/<upload_id>, no longer uploads/<name>-<id>."""
+    _cwd(monkeypatch, "/home/jovyan/projects/tkdvmzhrTFG1LhNeVxdz2A/Voila-Apps-V2/apps/JV-Analysis")
+    assert north.get_upload_id() == "tkdvmzhrTFG1LhNeVxdz2A"
+    assert north.get_uploads_path() == "projects/tkdvmzhrTFG1LhNeVxdz2A/Voila-Apps-V2/apps"
+
+
+def test_projects_mount_with_an_unpacked_repo(monkeypatch):
+    _cwd(monkeypatch, "/home/jovyan/projects/up123/apps/Global_analyzer")
+    assert north.get_upload_id() == "up123"
+    assert north.get_uploads_path() == "projects/up123/apps"
+
+
+def test_upload_named_like_a_mount_does_not_shadow_the_projects_mount(monkeypatch):
+    _cwd(monkeypatch, "/home/jovyan/projects/up123/uploads/apps/Global_analyzer")
+    assert north.get_upload_id() == "up123"
+    assert north.get_uploads_path() == "projects/up123/uploads/apps"
+
+
 def test_windows_separators(monkeypatch):
     _cwd(monkeypatch, r"C:\home\jovyan\uploads\up123\apps\Global_analyzer")
     assert north.get_uploads_path() == "uploads/up123/apps"
