@@ -90,9 +90,13 @@ A NORTH tool (Voila, Jupyter) only sees the uploads it mounted when it started
 - the list is fixed when the tool starts. After the upload was shared with an
   account, that account has to **stop the tool once** and launch it again.
 
-The mount folder is `uploads/<slugified upload name>-<upload id>/`
-(`uploads/<upload id>/` for an upload without a name); `perotf_utils.north`
-reads the path from the working directory, so the name does not matter.
+The mount folder is `projects/<upload id>/` since NOMAD 2.0.2. Up to 2.0.1 it was
+`uploads/<slugified upload name>-<upload id>/` (`uploads/<upload id>/` for an upload
+without a name). `perotf_utils.north` accepts both and reads the path from the working
+directory, so the name does not matter. The 2.0.2 rename is not in the release notes
+(nomad-FAIR `nomad/north/__init__.py::get_upload_dir_name`); an app version without
+this support builds dashboard links like `.../render/uploads/Voila-Apps-V2/...`, which
+answer 404.
 
 What it looks like when the upload is not mounted: *Launch* on a file of the
 upload opens Voila's general file list instead of the notebook (NOMAD finds no
